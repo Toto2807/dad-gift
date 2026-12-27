@@ -14,6 +14,7 @@ const questions = [
 
 const index = ref(0)
 const score = ref(0)
+const index2 = ref(0)
 
 function reponse(i){
   if(i === questions[index.value].bonne){
@@ -25,8 +26,18 @@ function reponse(i){
 
 <template>
   <div id="quiz">
+    <div v-if="index2 <= 0">
+      <p>Coucou papa bienvenue dans ce mini quiz pour te rappeler les choses que tu as fait jusqu'a maintenant</p>
+      <p>Profite de ce mini jeu 🥰</p>
+      <button
+        id="bouton"
+        @click="index2 += 1"
+      >
+        Suite
+      </button>
+    </div>
     <Transition name="fondu" mode="out-in">
-      <div v-if="index < questions.length" :key="index">
+      <div v-if="index < questions.length && index2 > 0" :key="index">
         <h1 id="texte">{{ questions[index].texte }}</h1>
         <div id="choix">
           <button
@@ -39,7 +50,7 @@ function reponse(i){
           </button>
         </div>
       </div>
-      <div v-else key="fin">
+      <div v-else-if="index2 > 0" key="fin">
         <h2>Merci d'avoir joué</h2>
         <p>Maintenant juste une petite vidéo pour finir</p>
         <p>Encore joyeux anniversaire mon papa ❤️</p>
@@ -52,9 +63,10 @@ function reponse(i){
 <style scoped>
 #quiz{
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   box-sizing: border-box;
-  padding: 20px;
+  padding: clamp(12px, 4vw, 20px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -64,10 +76,19 @@ function reponse(i){
   background-size: 300% 100%;
   animation: bouge 6s ease-in-out infinite alternate;
 }
+#quiz > div{
+  width: 100%;
+  max-width: 700px;
+}
 #texte{
   text-decoration: underline;
   color: white;
   font-weight: bold;
+  font-size: clamp(1.4rem, 5vw, 2.5rem);
+  overflow-wrap: break-word;
+}
+h2{
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
 }
 .fondu-enter-active,
 .fondu-leave-active{
@@ -79,7 +100,7 @@ function reponse(i){
 }
 #choix{
   display: grid;
-  grid-template-columns: repeat(2,1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
 #bouton{
@@ -87,10 +108,11 @@ function reponse(i){
   border-radius: 12px;
   border: none;
   font-weight: bold;
-  font-size: 20px;
+  font-size: clamp(1rem, 4vw, 1.25rem);
   color: white;
   background-color: black;
   transition: 0.5s;
+  overflow-wrap: break-word;
 }
 #bouton:only-child{
   grid-column: 1/-1;
@@ -99,14 +121,18 @@ function reponse(i){
 #bouton:hover{
   cursor: pointer;
   background-color: rgb(56, 56, 56);
-  transform: scale(1.1);
+  transform: scale(1.05);
   transition: 0.5s;
 }
 #score{
-  font-size: 20px;
+  font-size: clamp(1rem, 4vw, 1.25rem);
   font-weight: bold;
   font-style: italic;
   color: white;
+}
+p{
+  font-size: clamp(1.1rem, 5vw, 1.9rem);
+  font-weight: bold;
 }
 
 @keyframes bouge{
@@ -115,6 +141,16 @@ function reponse(i){
   }
   100%{
     background-position: 100% 50%;
+  }
+}
+
+/* Mobile : une seule colonne de boutons */
+@media (max-width: 600px){
+  #choix{
+    grid-template-columns: 1fr;
+  }
+  #bouton:hover{
+    transform: none; /* pas d'effet de zoom au toucher */
   }
 }
 </style>
