@@ -39,7 +39,7 @@ function reponse(i){
           </button>
         </div>
       </div>
-      <div v-else :key="fin">
+      <div v-else key="fin">
         <h2>Merci d'avoir joué</h2>
         <p>Maintenant juste une petite vidéo pour finir</p>
         <p>Encore joyeux anniversaire mon papa ❤️</p>
