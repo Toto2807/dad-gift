@@ -27,7 +27,7 @@ function reponse(i){
 <template>
   <div id="quiz">
     <div v-if="index2 <= 0">
-      <p>Coucou papa bienvenue dans ce mini quiz pour te rappeler les choses que tu as fait jusqu'a maintenant</p>
+      <p>Coucou papa bienvenue dans ce mini quiz pour te rappeler les choses que tu as faites jusqu'à maintenant</p>
       <p>Profite de ce mini jeu 🥰</p>
       <button
         id="bouton"
@@ -54,6 +54,11 @@ function reponse(i){
         <h2>Merci d'avoir joué</h2>
         <p>Maintenant juste une petite vidéo pour finir</p>
         <p>Encore joyeux anniversaire mon papa ❤️</p>
+        <iframe
+          src="https://www.youtube.com/embed/dR7JWnURLKQ"
+          title="Video pour mon papa"
+          allowfullscreen
+        ></iframe>
       </div>
     </Transition>
     <p id="score">Score : {{ score }} / {{ questions.length }}</p>
@@ -134,6 +139,13 @@ p{
   font-size: clamp(1.1rem, 5vw, 1.9rem);
   font-weight: bold;
 }
+iframe{
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 9 / 16;
+  border: none;
+  border-radius: 12px;
+}
 
 @keyframes bouge{
   0%{
@@ -144,13 +156,12 @@ p{
   }
 }
 
-/* Mobile : une seule colonne de boutons */
 @media (max-width: 600px){
   #choix{
     grid-template-columns: 1fr;
   }
   #bouton:hover{
-    transform: none; /* pas d'effet de zoom au toucher */
+    transform: none;
   }
 }
 </style>
